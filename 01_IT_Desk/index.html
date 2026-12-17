@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT Desk | Mesa de ayuda</title><link rel="stylesheet" href="style.css"></head>
+<body>
+    <header><div class="wrap"><p class="eyebrow">PORTFOLIO · PROYECTO EDUCATIVO</p>
+        <h1>IT Desk - Mesa de ayuda</h1>
+        <p>Registro y seguimiento de incidentes de soporte técnico.</p>
+        <span class="notice">Prototipo de práctica · No usar con información real</span>
+        <p><a class="notice" href="../05_Gestion_IT_Integrado/index.html">Abrir Gestión IT Integrada</a></p>
+    </div></header>
+<main class="wrap">
+    <section class="panel">
+        <h2>Registrar incidente</h2>
+        <form id="ticketForm" class="formgrid"><label>Problema<input id="title" required maxlength="90" placeholder="Ej. No funciona el Wi-Fi"></label>
+            <label>Usuario<input id="user" required placeholder="Nombre del usuario"></label>
+            <label>Categoría<select id="category">
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Redes</option>
+                <option>Accesos</option>
+            </select></label>
+            <label>Prioridad<select id="priority">
+                <option>Baja</option>
+                <option selected>Media</option>
+                <option>Alta</option>
+            </select></label>
+            <button>Crear ticket</button>
+        </form></section>
+        <section class="panel">
+            <div class="heading">
+                <h2>Tickets registrados</h2>
+                <span class="metric" id="count">0</span>
+            </div>
+            <input id="search" placeholder="Buscar tickets...">
+            <div id="tickets" class="stack"></div>
+        </section>
+    </main>
+    <footer class="wrap">Proyecto de aprendizaje · Portfolio de Sistemas y Tecnología</footer>
+    <script src="../portfolio-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

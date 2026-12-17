@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gestión IT Integrada</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="integration.css">
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <p class="eyebrow">PORTFOLIO · PROYECTO EDUCATIVO</p>
+            <h1>Gestión IT Integrada</h1>
+            <p>Administra desde un solo lugar tickets, activos y servicios monitoreados.</p>
+            <span class="notice">Prototipo de práctica · No usar con información real</span>
+            <nav class="project-links" aria-label="Aplicaciones conectadas">
+                <a href="../01_IT_Desk/index.html">IT Desk</a>
+                <a href="../02_Inventario_IT/index.html">Inventario IT</a>
+                <a href="../03_Monitoreo_IT/index.html">Monitor IT</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="metrics" aria-label="Resumen">
+            <article class="panel"><span>Tickets</span><strong id="ticketCount">0</strong></article>
+            <article class="panel"><span>Activos</span><strong id="assetCount">0</strong></article>
+            <article class="panel"><span>Servicios operativos</span><strong id="onlineCount">0</strong></article>
+            <article class="panel"><span>Servicios monitoreados</span><strong id="serviceCount">0</strong></article>
+        </section>
+
+        <section class="panel">
+            <h2>Tickets de soporte</h2>
+            <form id="ticketForm" class="formgrid">
+                <label>Problema<input id="ticketTitle" required maxlength="90" placeholder="Ej. No funciona el Wi-Fi"></label>
+                <label>Usuario<input id="ticketUser" required placeholder="Nombre del usuario"></label>
+                <label>Categoría<select id="ticketCategory"><option>Hardware</option><option>Software</option><option>Redes</option><option>Accesos</option></select></label>
+                <label>Prioridad<select id="ticketPriority"><option>Baja</option><option selected>Media</option><option>Alta</option></select></label>
+                <button>Crear ticket</button>
+            </form>
+            <input id="ticketSearch" class="section-search" placeholder="Buscar tickets..." aria-label="Buscar tickets">
+            <div id="tickets" class="stack"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Inventario de activos</h2>
+            <form id="assetForm" class="formgrid">
+                <label>Etiqueta<input id="assetTag" required placeholder="IT-001"></label>
+                <label>Tipo<select id="assetType"><option>Notebook</option><option>PC escritorio</option><option>Monitor</option><option>Impresora</option><option>Periférico</option></select></label>
+                <label>Modelo<input id="assetModel" required placeholder="Marca y modelo"></label>
+                <label>Responsable<input id="assetUser" placeholder="Nombre"></label>
+                <label>Ubicación<input id="assetLocation" placeholder="Oficina / sector"></label>
+                <label>Estado<select id="assetStatus"><option>En uso</option><option>En reparación</option><option>En depósito</option></select></label>
+                <button>Agregar activo</button>
+            </form>
+            <input id="assetSearch" class="section-search" placeholder="Buscar activos..." aria-label="Buscar activos">
+            <div class="tablewrap">
+                <table>
+                    <thead><tr><th>Etiqueta</th><th>Tipo</th><th>Modelo</th><th>Responsable</th><th>Ubicación</th><th>Estado</th><th></th></tr></thead>
+                    <tbody id="assets"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Monitoreo de servicios</h2>
+            <p class="muted">Los estados son demostrativos; no se realizan pruebas de red reales.</p>
+            <form id="serviceForm" class="formgrid">
+                <label>Servicio<input id="serviceName" required placeholder="Ej. Servidor de archivos"></label>
+                <label>Dirección o ubicación<input id="serviceEndpoint" required placeholder="Ej. 10.0.0.10"></label>
+                <button>Agregar servicio</button>
+            </form>
+            <div id="services" class="stack"></div>
+        </section>
+    </main>
+    <footer class="wrap">Proyecto de aprendizaje · Portfolio de Sistemas y Tecnología</footer>
+    <script src="../portfolio-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

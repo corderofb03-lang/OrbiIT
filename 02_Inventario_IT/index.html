@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventario IT</title><link rel="stylesheet" href="style.css"></head>
+<body>
+    <header>
+        <div class="wrap">
+            <p class="eyebrow">PORTFOLIO · PROYECTO EDUCATIVO</p>
+            <h1>Inventario IT</h1>
+            <p>Control de equipos informáticos y responsables.</p>
+            <span class="notice">Prototipo de práctica · No usar con información real</span>
+            <p><a class="notice" href="../05_Gestion_IT_Integrado/index.html">Abrir Gestión IT Integrada</a></p>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="panel">
+            <h2>Registrar equipo</h2>
+            <form id="assetForm" class="formgrid">
+                <label>Etiqueta<input id="tag" required placeholder="IT-001"></label>
+                <label>Tipo<select id="type">
+                    <option>Notebook</option>
+                    <option>PC escritorio</option>
+                    <option>Monitor</option>
+                    <option>Impresora</option>
+                    <option>Periférico</option>
+                </select></label>
+                <label>Modelo<input id="model" required placeholder="Marca y modelo"></label>
+                <label>Responsable<input id="user" placeholder="Nombre"></label>
+                <label>Ubicación<input id="location" placeholder="Oficina / sector"></label>
+                <label>Estado<select id="status">
+                    <option>En uso</option>
+                    <option>En reparación</option>
+                    <option>En depósito</option>
+                </select></label>
+                <button>Agregar equipo</button>
+            </form>
+        </section>
+        <section class="panel">
+            <div class="heading">
+                <h2>Activos registrados</h2>
+                <span id="count" class="metric">0</span>
+            </div>
+            <input id="search" placeholder="Buscar...">
+            <button id="csv">Exportar CSV</button>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etiqueta</th>
+                            <th>Tipo</th>
+                            <th>Modelo</th>
+                            <th>Responsable</th>
+                            <th>Ubicación</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="assets"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">Proyecto de aprendizaje · Portfolio de Sistemas y Tecnología</footer>
+    <script src="../portfolio-data.js"></script>
+    <script src="app.js"></script>
+</body>
+
