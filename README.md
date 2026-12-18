@@ -98,12 +98,17 @@ Estado: preparación técnica. Para conectar Supabase se deben crear el proyecto
 - SQL inicial preparado para PostgreSQL/Supabase.
 - El modo local sigue activo hasta completar la configuración externa.
 
-## Publicación
+## Publicación en GitHub Pages
 
-1. Ejecutar `npm.cmd install`.
-2. Ejecutar `npm.cmd run build`.
-3. Publicar el contenido de `dist/` en un hosting estático.
-4. Para conectar Supabase, copiar `.env.example` a `.env.local`, completar las variables públicas y ejecutar `supabase/migrations/001_initial.sql`.
+Cada push a `main` ejecuta el workflow de GitHub Actions, compila la aplicación y publica el resultado junto con las demos independientes.
+
+- Aplicación integrada: <https://corderofb03-lang.github.io/OrbiIT/>
+- IT Desk: <https://corderofb03-lang.github.io/OrbiIT/01_IT_Desk/>
+- Inventario IT: <https://corderofb03-lang.github.io/OrbiIT/02_Inventario_IT/>
+- Monitor IT: <https://corderofb03-lang.github.io/OrbiIT/03_Monitoreo_IT/>
+- Gestión IT Integrada: <https://corderofb03-lang.github.io/OrbiIT/05_Gestion_IT_Integrado/>
+
+Para conectar Supabase, copiar `.env.example` a `.env.local`, completar las variables públicas y ejecutar `supabase/migrations/001_initial.sql`. Las variables deben configurarse también en el entorno de compilación de GitHub Actions.
 
 ## Ejecutar
 
